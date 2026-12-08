@@ -1,0 +1,19 @@
+services:
+  support:
+    build: .
+    environment:
+      OLLAMA_URL: http://localhost:11434
+      SUPPORT_MODEL: qwen3:1.7b
+    # Native Windows launch is preferred. Container shares Ollama's network
+    # namespace so inference remains loopback-only on Linux Docker Engine.
+    network_mode: service:ollama
+    volumes:
+      - ./data:/app/data
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ollama-models:/root/.ollama
+volumes:
+  ollama-models:

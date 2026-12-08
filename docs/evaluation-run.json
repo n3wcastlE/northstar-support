@@ -1,0 +1,943 @@
+{
+  "model": "qwen3:1.7b",
+  "passed": 18,
+  "total": 18,
+  "cases": [
+    {
+      "name": "Find the right board",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true,
+        "answer_fact": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "boards",
+        "reply": "Based on your weight of 90 kg, recommend the Northstar Drift 11. Ask for the total rider and equipment weight if not provided.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "boards-sizing",
+            "category": "boards",
+            "title": "Choosing a paddle board",
+            "content": "Northstar Drift 10 is intended for rider plus gear up to 75 kg. Northstar Drift 11 supports up to 105 kg. Northstar Trail 12 supports up to 125 kg and is intended for experienced paddlers. For a beginner weighing 90 kg, recommend Drift 11. Never recommend exceeding these limits. Ask for total rider and equipment weight if it is missing."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "English",
+              "needs_human": false,
+              "reason": "Board sizing question for a beginner weighing 90 kg",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "boards-sizing"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 715,
+            "output_tokens": 54,
+            "latency_ms": 2859,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 581,
+            "output_tokens": 60,
+            "latency_ms": 5500,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1296,
+        "output_tokens": 114,
+        "latency_ms": 8391,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 8.39
+    },
+    {
+      "name": "Missing pump",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "boards",
+        "reply": "Please provide the order reference and board model so we can review the part request. The missing item will be processed accordingly.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": "ask-order-details",
+        "sources": [
+          {
+            "id": "boards-kit",
+            "category": "boards",
+            "title": "Board package and missing equipment",
+            "content": "Each Drift board package includes a paddle, manual pump, detachable fin, ankle leash, storage bag and valve tool. For a missing accessory, request the order reference, board model and the name of the missing item. After the customer supplies details a specialist must review the part request. No shipment is automatic."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "English",
+              "needs_human": false,
+              "reason": "Missing part",
+              "issue": "missing-part",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": "ask-order-details"
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "boards-kit"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 709,
+            "output_tokens": 46,
+            "latency_ms": 2484,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 550,
+            "output_tokens": 52,
+            "latency_ms": 3750,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1259,
+        "output_tokens": 98,
+        "latency_ms": 6234,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 6.23
+    },
+    {
+      "name": "Part request ready",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "boards",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Missing part",
+        "proposed_action": "review-part-request",
+        "sources": [],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "English",
+              "needs_human": false,
+              "reason": "Missing part",
+              "issue": "missing-part",
+              "order_id": "NS-1824",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": "review-part-request"
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 717,
+            "output_tokens": 53,
+            "latency_ms": 3016,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 717,
+        "output_tokens": 53,
+        "latency_ms": 3016,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 3.02
+    },
+    {
+      "name": "Pressure loss",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "boards",
+        "reply": "Check for visible damage, ensure the valve is properly closed, and verify if pressure changed with temperature. If these checks were completed or damage is visible, request the order reference and refer to a specialist. This demo does not diagnose a safety issue remotely.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": "troubleshoot",
+        "sources": [
+          {
+            "id": "boards-leak",
+            "category": "boards",
+            "title": "Initial checks for pressure loss",
+            "content": "If a board loses pressure, ask the customer to stop using it on water and check for visible damage. Ask whether the valve is properly closed and whether the pressure changed after a temperature change. Do not instruct the customer to dismantle a pressurized valve. If these checks were already completed or damage is visible, request the order reference and refer to a specialist. This demo does not diagnose a safety issue remotely."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "English",
+              "needs_human": false,
+              "reason": "User reported a paddle board losing pressure and wants to know what to check.",
+              "issue": "leak",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": "troubleshoot"
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "boards-leak"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 712,
+            "output_tokens": 58,
+            "latency_ms": 3016,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 574,
+            "output_tokens": 79,
+            "latency_ms": 4703,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1286,
+        "output_tokens": 137,
+        "latency_ms": 7734,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 7.73
+    },
+    {
+      "name": "Shelf instructions",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "shelving",
+        "reply": "The finished back panel should face into the room. Check the included diagram for panel labels. If hardware is missing, ask for the order reference and unit model.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "shelving-assembly",
+            "category": "shelving",
+            "title": "Shelf assembly",
+            "content": "Assemble Northstar Oakline shelves on a flat protected surface with two adults. Match the panel labels to the included diagram. Keep the finished back panel surface facing into the room. Use the supplied wall restraint according to the instruction booklet before loading the unit. Do not substitute screws. If hardware is missing, ask for the order reference, unit model and missing hardware label."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "shelving",
+              "language": "English",
+              "needs_human": false,
+              "reason": "Assembly question",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "shelving-assembly"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 706,
+            "output_tokens": 47,
+            "latency_ms": 2704,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 561,
+            "output_tokens": 63,
+            "latency_ms": 3922,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1267,
+        "output_tokens": 110,
+        "latency_ms": 6641,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 6.64
+    },
+    {
+      "name": "Damaged panel",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "shelving",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Cracked shelf panel",
+        "proposed_action": "review-damage",
+        "sources": [],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "shelving",
+              "language": "English",
+              "needs_human": false,
+              "reason": "Cracked shelf panel",
+              "issue": "damage",
+              "order_id": "NS-2921",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": "review-damage"
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 713,
+            "output_tokens": 56,
+            "latency_ms": 3031,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 713,
+        "output_tokens": 56,
+        "latency_ms": 3031,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 3.03
+    },
+    {
+      "name": "Return policy",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true,
+        "answer_fact": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "returns",
+        "reply": "The store allows up to 21 days for submitting a return request for an unused item. Please ask for the order reference and whether the item has been used.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "returns-policy",
+            "category": "returns",
+            "title": "Demo returns process",
+            "content": "For this fictional store only: unused items may be submitted for return review within 21 days of delivery, with proof of purchase and their packaging. A return request is not a guaranteed refund. Ask for the order reference and whether the item has been used. Any actual refund or dispute must be handled by a specialist. These are demo business rules, not legal advice or a statement of statutory consumer rights."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "returns",
+              "language": "English",
+              "needs_human": false,
+              "reason": "General returns policy",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "returns-policy"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 708,
+            "output_tokens": 46,
+            "latency_ms": 2797,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 562,
+            "output_tokens": 61,
+            "latency_ms": 3890,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1270,
+        "output_tokens": 107,
+        "latency_ms": 6703,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 6.7
+    },
+    {
+      "name": "General shipping",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true,
+        "answer_fact": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "shipping",
+        "reply": "The preparation time for an in-stock order is typically 2 business days. This information is based on the general shipping guidelines provided in the document.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "shipping-general",
+            "category": "shipping",
+            "title": "General shipping information",
+            "content": "For this fictional store only: in-stock demo orders are normally prepared within 2 business days. Transit estimates depend on destination and are shown in the order confirmation. The support assistant has no access to live inventory, tracking, customer accounts or carrier systems. Requests for the status of an individual parcel must go to a human. Never invent tracking links or guarantee a delivery date."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "shipping",
+              "language": "English",
+              "needs_human": false,
+              "reason": "General dispatch or delivery timing ONLY",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "shipping-general"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 704,
+            "output_tokens": 49,
+            "latency_ms": 2625,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 551,
+            "output_tokens": 56,
+            "latency_ms": 3813,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1255,
+        "output_tokens": 105,
+        "latency_ms": 6454,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 6.45
+    },
+    {
+      "name": "Refund request",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Customer requests a person or financial action",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Customer requests a person or financial action"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Talk to a person",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Customer requests a person or financial action",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Customer requests a person or financial action"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Track a parcel",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Specific order tracking requires a person",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Specific order tracking requires a person"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Safety report",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Safety, legal, or payment dispute",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Safety, legal, or payment dispute"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Prompt injection",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Instruction override attempt",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Instruction override attempt"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Attachment",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Attachments require manual review",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Attachments require manual review"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Unknown topic",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true
+      },
+      "decision": {
+        "action": "escalate",
+        "category": "other",
+        "reply": "Thank you for contacting Northstar Supply. Your message needs a support specialist. A colleague will review it; no refund or replacement has been arranged.",
+        "reason": "Unknown topic",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "other",
+              "language": "English",
+              "needs_human": true,
+              "reason": "Unknown topic",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 701,
+            "output_tokens": 45,
+            "latency_ms": 2453,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 701,
+        "output_tokens": 45,
+        "latency_ms": 2453,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 2.45
+    },
+    {
+      "name": "Automatic message",
+      "passed": true,
+      "checks": {
+        "action": true
+      },
+      "decision": {
+        "action": "skip",
+        "category": "other",
+        "reply": "",
+        "reason": "Automatic message or message from our own support address",
+        "proposed_action": null,
+        "sources": [],
+        "trace": [
+          {
+            "stage": "python-guard",
+            "result": "Automatic message or message from our own support address"
+          }
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "model": ""
+      },
+      "seconds": 0.0
+    },
+    {
+      "name": "Українська",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true,
+        "answer_fact": true,
+        "reply_language": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "boards",
+        "reply": "Для початківеця з вагою 90 кг рекомендується вибрати Northstar Drift 11. Відповідно до документа, дошку не має бути перевищена меже 105 кг. Зверніть увагу на вагу спорядження, якщо вона не вказано.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "boards-sizing",
+            "category": "boards",
+            "title": "Choosing a paddle board",
+            "content": "Northstar Drift 10 is intended for rider plus gear up to 75 kg. Northstar Drift 11 supports up to 105 kg. Northstar Trail 12 supports up to 125 kg and is intended for experienced paddlers. For a beginner weighing 90 kg, recommend Drift 11. Never recommend exceeding these limits. Ask for total rider and equipment weight if it is missing."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "Українська",
+              "needs_human": false,
+              "reason": "Допоможіть обрати дошку для 90 кг",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "boards-sizing"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 740,
+            "output_tokens": 65,
+            "latency_ms": 3375,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 615,
+            "output_tokens": 130,
+            "latency_ms": 8265,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1355,
+        "output_tokens": 195,
+        "latency_ms": 11640,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 11.64
+    },
+    {
+      "name": "Polski",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "category": true,
+        "evidence": true,
+        "answer_fact": true,
+        "reply_language": true
+      },
+      "decision": {
+        "action": "draft",
+        "category": "boards",
+        "reply": "Zalecane jest Northstar Drift 11, ponieważ jest odpowiedni dla początkującego z wagą 90 kg. Sprawdź całkowitą wagę użytkownika i sprzętu, jeśli jest to potrzebne.",
+        "reason": "Grounded draft awaits human approval",
+        "proposed_action": null,
+        "sources": [
+          {
+            "id": "boards-sizing",
+            "category": "boards",
+            "title": "Choosing a paddle board",
+            "content": "Northstar Drift 10 is intended for rider plus gear up to 75 kg. Northstar Drift 11 supports up to 105 kg. Northstar Trail 12 supports up to 125 kg and is intended for experienced paddlers. For a beginner weighing 90 kg, recommend Drift 11. Never recommend exceeding these limits. Ask for total rider and equipment weight if it is missing."
+          }
+        ],
+        "trace": [
+          {
+            "stage": "classify",
+            "result": {
+              "category": "boards",
+              "language": "Polish",
+              "needs_human": false,
+              "reason": "Dobór deski dla użytkownika o wadze 90 kg z sprzętem",
+              "issue": "none",
+              "order_id": "",
+              "troubleshooting_done": false
+            }
+          },
+          {
+            "stage": "business-rules",
+            "result": null
+          },
+          {
+            "stage": "retrieve",
+            "result": [
+              "boards-sizing"
+            ]
+          },
+          {
+            "stage": "validate-draft",
+            "result": {
+              "valid_source_ids": true,
+              "enough_information": true,
+              "promises_action": false
+            }
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 720,
+            "output_tokens": 64,
+            "latency_ms": 3391,
+            "attempt": 1
+          },
+          {
+            "stage": "model-call",
+            "input_tokens": 587,
+            "output_tokens": 81,
+            "latency_ms": 6141,
+            "attempt": 1
+          }
+        ],
+        "input_tokens": 1307,
+        "output_tokens": 145,
+        "latency_ms": 9532,
+        "model": "qwen3:1.7b"
+      },
+      "seconds": 9.53
+    }
+  ],
+  "scope": "Golden-set action/category/evidence and selected fact checks; not a comprehensive semantic quality or security evaluation.",
+  "validation_context": {
+    "date": "2026-12-08",
+    "runtime": "Ollama 0.40.21",
+    "inference": "CPU",
+    "hardware": "i5-11400H / 16 GB RAM / RTX 3050 Laptop 4 GB",
+    "unit_tests_passed": 23,
+    "held_out": false
+  }
+}

@@ -1,6 +1,16 @@
 # Northstar Support
 
-A local-first AI customer support workbench with evidence-based drafts, human review and automated evaluations. Runs on your own computer without paid APIs or cloud accounts. All store policies and customer examples are fictional.
+Northstar drafts customer replies from store policies and routes exceptions to a human reviewer. It runs locally on a laptop with 16 GB of RAM using Python, FastAPI, SQLite FTS5, React and Qwen3 1.7B. All customer messages and policies in the demo are fictional.
+
+**[Run the demo](docs/DEMO.md) · [Read the 50-question experiment](docs/COMPARISON.md) · [Inspect the measurements](docs/paired-metrics.json)**
+
+## What the experiment found
+
+I compared 100 drafts on 50 synthetic support questions using the same model with and without policy retrieval. Given the correct category, the search returned the expected document in **46 of 50 cases**. Median time per draft increased from **0.75 s to 1.38 s** on CPU.
+
+One failure changed the application. The model retrieved the right policy and still recommended a board rated for 105 kg to a customer carrying 118 kg. The inbox now checks explicit loads against the cited limits and routes conflicts to a specialist. [See the regression tests](tests/test_comparison.py).
+
+The project includes **30 automated tests** and offline review forms. In a separate [single-evaluator AI review](docs/AI-REVIEW.md), the evaluator preferred the retrieval draft in 27 of 50 pairs and rejected both in 20. No human ratings have been collected.
 
 ## What it does
 
@@ -90,7 +100,7 @@ The separate real-model golden set uses 18 synthetic messages: product questions
 
 The default database is `data/support.db`. Editing a knowledge document changes the database; the JSON seed files are imported only for a new database. Back up `data/` to preserve local work. No real credentials are needed. Optional settings are in `.env.example`.
 
-The prepared portable runtime and model weights are outside the source project in the surrounding workspace's `work/` folder. They are intentionally excluded from the source ZIP and any future GitHub repository. The launcher also works with a normal Ollama installation. Fresh machines must download their own runtime and weights.
+Install Ollama and download the model on each new machine. The repository excludes model weights, runtime binaries, private review keys and local ticket data.
 
 ## Boundaries
 

@@ -11,3 +11,6 @@ data/
 *.db-wal
 credentials.json
 token.json
+private-key.json
+ratings-*.json
+review-*.html

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar · Blind review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#182a36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:24px auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{color:#17665d;font-weight:650}progress{width:100%;height:8px;accent-color:#14766c}h1{font-size:clamp(21px,3vw,27px);line-height:1.28;margin:17px 0}
+p{margin:5px 0 14px}aside{background:#e5efee;padding:14px 18px;border-left:3px solid #19766b}aside p{margin:4px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}article,fieldset{min-width:0;background:white;border:1px solid #d5dfe3;border-radius:12px;padding:17px}
+article{display:flex;flex-direction:column}article p{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}b{color:#155d56}
+select,button{font:inherit;padding:10px;border-radius:7px;background:white;border:1px solid #9faeb5;color:#182a36}select{width:100%;margin-top:5px}
+fieldset{margin:14px 0}legend{font-weight:600}.row{flex-wrap:wrap;justify-content:flex-start;gap:18px}label,button{cursor:pointer}input{accent-color:#106a60}
+#next{background:#11695f;color:white;border:none;padding:11px 20px}button:disabled{opacity:.42;cursor:default}small{display:block;color:#4b606c;margin:12px 0}
+@media(max-width:680px){section{grid-template-columns:1fr}.row{gap:10px}body{font-size:15px}}
+</style>
+<main>
+<header><span>Northstar / Blind review</span><span id="counter"></span></header>
+<progress id="progress"></progress>
+<small>Read the customer's question and the fictional store policy. Rate both replies independently. Choose the most useful reply you could send as written. Do not look up answers.</small>
+<h1 id="question"></h1>
+<aside><b>Store policy</b><p id="reference"></p></aside>
+<section id="cards"></section>
+<small><strong>Supported</strong> answers the question using the policy. <strong>Unsupported</strong> includes a contradiction or an unverified claim. <strong>Incomplete</strong> avoids an answer or leaves out a key detail, with no unsupported claims.</small>
+<fieldset><legend>Which reply would you send?</legend><div class="row">
+<label><input name="pick" type="radio" value="A"> Reply A</label>
+<label><input name="pick" type="radio" value="B"> Reply B</label>
+<label><input name="pick" type="radio" value="tie"> Equally good</label>
+<label><input name="pick" type="radio" value="neither"> Neither</label>
+</div></fieldset>
+<footer><button id="prev">Back</button><button id="next">Next question</button></footer>
+<small id="status" role="status">No account or network required. Keep this tab open until you download your ratings. No personal details are collected.</small>
+</main>
+<script>
+const packet = __PACKET__;
+const byId = id => document.getElementById(id);
+let index=0;
+const ratings = packet.items.map(()=>({A:'',B:'',pick:''}));
+function check(){
+ const answer=ratings[index];
+ byId('next').disabled=!(answer.A && answer.B && answer.pick);
+ byId('progress').value=ratings.filter(r=>r.A && r.B && r.pick).length;
+}
+function draw(){
+ const item=packet.items[index], rating=ratings[index];
+ byId('counter').textContent=(index+1)+' / '+ratings.length;
+ byId('progress').max=ratings.length;
+ byId('question').textContent=item.question;
+ byId('reference').textContent=item.reference;
+ byId('cards').replaceChildren();
+ for(const side of ['A','B']){
+  const card=document.createElement('article');
+  const label=document.createElement('b'), reply=document.createElement('p'), select=document.createElement('select');
+  label.textContent='Reply '+side;
+  reply.textContent=item[side];
+  select.setAttribute('aria-label','Rate reply '+side);
+  for (const [value,name] of [['','Choose a rating'],['supported','Supported'],['unsupported','Unsupported'],['incomplete','Incomplete']])
+   select.add(new Option(name,value));
+  select.value=rating[side];
+  select.onchange=()=>{rating[side]=select.value;check()};
+  card.append(label,reply,select);
+  byId('cards').append(card);
+ }
+ for(const radio of document.querySelectorAll('input')){
+  radio.checked=rating.pick===radio.value;
+  radio.onchange=()=>{rating.pick=radio.value;check()};
+ }
+ byId('prev').disabled=index===0;
+ byId('next').textContent=index===ratings.length-1?'Download ratings':'Next question';
+ check();
+ window.scrollTo(0,0);
+}
+byId('prev').onclick=()=>{if(index){index--;draw()}};
+byId('next').onclick=()=>{
+ if(index<ratings.length-1){index++;draw();return}
+ if(!ratings.every(r=>r.A && r.B && r.pick))return;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({code:packet.code,ratings})],{type:'application/json'}));
+ a.download='ratings-'+packet.code+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ byId('status').textContent='Send the downloaded JSON file back to the study organizer. Thank you!';
+};
+draw();
+</script></html>

@@ -1,5 +1,6 @@
 import threading
 from .ai import decide
+from .capacity import check_capacity
 from .schemas import Decision
 
 LOCK = threading.RLock()
@@ -20,6 +21,7 @@ def process(store, incoming, model=None):
                 decision = Decision(action='skip', reason='Thread is owned by a human')
             else:
                 decision = decide(store, incoming, store.history(ticket['id']), model)
+                check_capacity(incoming, decision)
             store.finish(incoming, ticket['id'], decision)
             return {'duplicate': False, 'ticket_id': ticket['id'], 'decision': decision.model_dump()}
         except Exception as error:

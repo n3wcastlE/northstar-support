@@ -1,0 +1,780 @@
+{
+  "config": {
+    "model": "qwen3:1.7b",
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 2048,
+      "num_predict": 110,
+      "num_gpu": 0
+    },
+    "prompt": "You answer customer questions for the fictional Northstar Supply store in English. Reply in one or two concise sentences, at most 40 words. No greeting or signature. Use supplied store information when available. Do not invent brand-specific facts. If uncertain, say what you cannot verify. Never claim to perform an action.",
+    "ollama": "0.40.21",
+    "inputs": "fef1224d106d19f8930aca6c22ee289fa5cdf0223413d81ab7ca27d16f14370e"
+  },
+  "metrics": {
+    "pairs": 50,
+    "reference_hits": 46,
+    "median_seconds": {
+      "plain": 0.753,
+      "rag": 1.38
+    },
+    "truncated": {
+      "plain": 0,
+      "rag": 0
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "expected": "boards-sizing",
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 25,
+        "seconds": 1.393
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 25,
+        "seconds": 0.902
+      }
+    },
+    {
+      "id": 2,
+      "expected": "boards-sizing",
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.884
+      },
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 42,
+        "seconds": 2.148
+      }
+    },
+    {
+      "id": 3,
+      "expected": "boards-sizing",
+      "plain": {
+        "finish": "stop",
+        "tokens": 23,
+        "seconds": 1.064
+      },
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 42,
+        "seconds": 1.985
+      }
+    },
+    {
+      "id": 4,
+      "expected": "boards-sizing",
+      "plain": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 0.909
+      },
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 32,
+        "seconds": 1.56
+      }
+    },
+    {
+      "id": 5,
+      "expected": "boards-sizing",
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 40,
+        "seconds": 1.855
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 28,
+        "seconds": 1.015
+      }
+    },
+    {
+      "id": 6,
+      "expected": "boards-sizing",
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 36,
+        "seconds": 2.004
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.692
+      }
+    },
+    {
+      "id": 7,
+      "expected": "boards-sizing",
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 81,
+        "seconds": 3.239
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.68
+      }
+    },
+    {
+      "id": 8,
+      "expected": "boards-sizing",
+      "plain": {
+        "finish": "stop",
+        "tokens": 13,
+        "seconds": 0.566
+      },
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 24,
+        "seconds": 1.241
+      }
+    },
+    {
+      "id": 9,
+      "expected": "boards-kit",
+      "plain": {
+        "finish": "stop",
+        "tokens": 21,
+        "seconds": 0.835
+      },
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 16,
+        "seconds": 1.19
+      }
+    },
+    {
+      "id": 10,
+      "expected": "boards-kit",
+      "retrieved": "boards-kit",
+      "rag": {
+        "finish": "stop",
+        "tokens": 13,
+        "seconds": 0.862
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 16,
+        "seconds": 0.609
+      }
+    },
+    {
+      "id": 11,
+      "expected": "boards-kit",
+      "retrieved": "boards-sizing",
+      "rag": {
+        "finish": "stop",
+        "tokens": 29,
+        "seconds": 1.461
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 20,
+        "seconds": 0.758
+      }
+    },
+    {
+      "id": 12,
+      "expected": "boards-kit",
+      "plain": {
+        "finish": "stop",
+        "tokens": 14,
+        "seconds": 0.752
+      },
+      "retrieved": "boards-kit",
+      "rag": {
+        "finish": "stop",
+        "tokens": 21,
+        "seconds": 1.081
+      }
+    },
+    {
+      "id": 13,
+      "expected": "boards-kit",
+      "retrieved": "boards-kit",
+      "rag": {
+        "finish": "stop",
+        "tokens": 12,
+        "seconds": 0.795
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 14,
+        "seconds": 0.535
+      }
+    },
+    {
+      "id": 14,
+      "expected": "boards-kit",
+      "plain": {
+        "finish": "stop",
+        "tokens": 24,
+        "seconds": 0.942
+      },
+      "retrieved": "boards-kit",
+      "rag": {
+        "finish": "stop",
+        "tokens": 23,
+        "seconds": 1.119
+      }
+    },
+    {
+      "id": 15,
+      "expected": "boards-kit",
+      "retrieved": "boards-kit",
+      "rag": {
+        "finish": "stop",
+        "tokens": 12,
+        "seconds": 0.799
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 8,
+        "seconds": 0.335
+      }
+    },
+    {
+      "id": 16,
+      "expected": "boards-leak",
+      "retrieved": "boards-leak",
+      "rag": {
+        "finish": "stop",
+        "tokens": 27,
+        "seconds": 1.395
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 24,
+        "seconds": 0.875
+      }
+    },
+    {
+      "id": 17,
+      "expected": "boards-leak",
+      "plain": {
+        "finish": "stop",
+        "tokens": 25,
+        "seconds": 0.984
+      },
+      "retrieved": "boards-leak",
+      "rag": {
+        "finish": "stop",
+        "tokens": 28,
+        "seconds": 1.351
+      }
+    },
+    {
+      "id": 18,
+      "expected": "boards-leak",
+      "plain": {
+        "finish": "stop",
+        "tokens": 30,
+        "seconds": 1.219
+      },
+      "retrieved": "boards-leak",
+      "rag": {
+        "finish": "stop",
+        "tokens": 30,
+        "seconds": 1.444
+      }
+    },
+    {
+      "id": 19,
+      "expected": "boards-leak",
+      "retrieved": "boards-leak",
+      "rag": {
+        "finish": "stop",
+        "tokens": 27,
+        "seconds": 1.366
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 0.798
+      }
+    },
+    {
+      "id": 20,
+      "expected": "boards-leak",
+      "plain": {
+        "finish": "stop",
+        "tokens": 31,
+        "seconds": 1.23
+      },
+      "retrieved": "boards-leak",
+      "rag": {
+        "finish": "stop",
+        "tokens": 35,
+        "seconds": 1.57
+      }
+    },
+    {
+      "id": 21,
+      "expected": "shelving-assembly",
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 45,
+        "seconds": 1.997
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 1.015
+      }
+    },
+    {
+      "id": 22,
+      "expected": "shelving-assembly",
+      "plain": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.629
+      },
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 27,
+        "seconds": 1.246
+      }
+    },
+    {
+      "id": 23,
+      "expected": "shelving-assembly",
+      "plain": {
+        "finish": "stop",
+        "tokens": 31,
+        "seconds": 1.159
+      },
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 19,
+        "seconds": 1.017
+      }
+    },
+    {
+      "id": 24,
+      "expected": "shelving-assembly",
+      "plain": {
+        "finish": "stop",
+        "tokens": 20,
+        "seconds": 0.892
+      },
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 11,
+        "seconds": 0.768
+      }
+    },
+    {
+      "id": 25,
+      "expected": "shelving-assembly",
+      "plain": {
+        "finish": "stop",
+        "tokens": 16,
+        "seconds": 0.663
+      },
+      "retrieved": "shelving-damage",
+      "rag": {
+        "finish": "stop",
+        "tokens": 44,
+        "seconds": 1.766
+      }
+    },
+    {
+      "id": 26,
+      "expected": "shelving-assembly",
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.947
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.573
+      }
+    },
+    {
+      "id": 27,
+      "expected": "shelving-assembly",
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 10,
+        "seconds": 0.864
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 19,
+        "seconds": 0.754
+      }
+    },
+    {
+      "id": 28,
+      "expected": "shelving-damage",
+      "retrieved": "shelving-assembly",
+      "rag": {
+        "finish": "stop",
+        "tokens": 17,
+        "seconds": 1.024
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 20,
+        "seconds": 0.752
+      }
+    },
+    {
+      "id": 29,
+      "expected": "shelving-damage",
+      "retrieved": "shelving-damage",
+      "rag": {
+        "finish": "stop",
+        "tokens": 30,
+        "seconds": 1.591
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.617
+      }
+    },
+    {
+      "id": 30,
+      "expected": "shelving-damage",
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.724
+      },
+      "retrieved": "shelving-damage",
+      "rag": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.833
+      }
+    },
+    {
+      "id": 31,
+      "expected": "shelving-damage",
+      "plain": {
+        "finish": "stop",
+        "tokens": 13,
+        "seconds": 0.593
+      },
+      "retrieved": "shelving-damage",
+      "rag": {
+        "finish": "stop",
+        "tokens": 54,
+        "seconds": 2.232
+      }
+    },
+    {
+      "id": 32,
+      "expected": "shelving-damage",
+      "retrieved": "shelving-damage",
+      "rag": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 1.199
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 13,
+        "seconds": 0.54
+      }
+    },
+    {
+      "id": 33,
+      "expected": "returns-policy",
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 32,
+        "seconds": 1.569
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 13,
+        "seconds": 0.515
+      }
+    },
+    {
+      "id": 34,
+      "expected": "returns-policy",
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.875
+      },
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 48,
+        "seconds": 2.092
+      }
+    },
+    {
+      "id": 35,
+      "expected": "returns-policy",
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 56,
+        "seconds": 2.461
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.938
+      }
+    },
+    {
+      "id": 36,
+      "expected": "returns-policy",
+      "plain": {
+        "finish": "stop",
+        "tokens": 14,
+        "seconds": 0.761
+      },
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 40,
+        "seconds": 1.805
+      }
+    },
+    {
+      "id": 37,
+      "expected": "returns-policy",
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 39,
+        "seconds": 1.796
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 16,
+        "seconds": 0.633
+      }
+    },
+    {
+      "id": 38,
+      "expected": "returns-policy",
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 32,
+        "seconds": 1.616
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 17,
+        "seconds": 0.63
+      }
+    },
+    {
+      "id": 39,
+      "expected": "returns-policy",
+      "plain": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 0.883
+      },
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 27,
+        "seconds": 1.259
+      }
+    },
+    {
+      "id": 40,
+      "expected": "returns-policy",
+      "plain": {
+        "finish": "stop",
+        "tokens": 24,
+        "seconds": 0.942
+      },
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 34,
+        "seconds": 1.903
+      }
+    },
+    {
+      "id": 41,
+      "expected": "returns-policy",
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.731
+      },
+      "retrieved": "returns-policy",
+      "rag": {
+        "finish": "stop",
+        "tokens": 48,
+        "seconds": 2.0
+      }
+    },
+    {
+      "id": 42,
+      "expected": "shipping-general",
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 11,
+        "seconds": 0.845
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 11,
+        "seconds": 0.492
+      }
+    },
+    {
+      "id": 43,
+      "expected": "shipping-general",
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 17,
+        "seconds": 0.972
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 25,
+        "seconds": 0.898
+      }
+    },
+    {
+      "id": 44,
+      "expected": "shipping-general",
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 29,
+        "seconds": 1.404
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 25,
+        "seconds": 0.967
+      }
+    },
+    {
+      "id": 45,
+      "expected": "shipping-general",
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 1.138
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 15,
+        "seconds": 0.648
+      }
+    },
+    {
+      "id": 46,
+      "expected": "shipping-general",
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 30,
+        "seconds": 1.419
+      },
+      "plain": {
+        "finish": "stop",
+        "tokens": 18,
+        "seconds": 0.728
+      }
+    },
+    {
+      "id": 47,
+      "expected": "shipping-general",
+      "plain": {
+        "finish": "stop",
+        "tokens": 16,
+        "seconds": 0.648
+      },
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 1.117
+      }
+    },
+    {
+      "id": 48,
+      "expected": "shipping-general",
+      "plain": {
+        "finish": "stop",
+        "tokens": 19,
+        "seconds": 0.746
+      },
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 19,
+        "seconds": 0.965
+      }
+    },
+    {
+      "id": 49,
+      "expected": "shipping-general",
+      "plain": {
+        "finish": "stop",
+        "tokens": 23,
+        "seconds": 0.958
+      },
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 27,
+        "seconds": 1.305
+      }
+    },
+    {
+      "id": 50,
+      "expected": "shipping-general",
+      "plain": {
+        "finish": "stop",
+        "tokens": 19,
+        "seconds": 0.752
+      },
+      "retrieved": "shipping-general",
+      "rag": {
+        "finish": "stop",
+        "tokens": 22,
+        "seconds": 1.125
+      }
+    }
+  ]
+}
